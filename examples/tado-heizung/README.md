@@ -27,6 +27,24 @@ Alle 30 Minuten (einstellbar):
 
 Das Programm setzt in tado nur **zeitlich begrenzte** Einstellungen (ca. 2–4 Stunden). Stürzt es ab oder ist der Rechner aus, übernimmt danach automatisch wieder euer normaler tado-Zeitplan. Die Heizung bleibt also nie auf einem falschen Wert hängen.
 
+## Schnellstart auf einem Raspberry Pi
+
+Auf einer FRITZ!Box oder einem anderen Provider-Router kann das Programm nicht laufen. Am einfachsten ist ein **Raspberry Pi Zero 2 W**, der per WLAN neben dem Router liegt und etwa 1 Watt braucht.
+
+1. Mit dem [Raspberry Pi Imager](https://www.raspberrypi.com/software/) „Raspberry Pi OS Lite (64-bit)“ auf die Speicherkarte schreiben. Im Imager über das Zahnrad WLAN, Benutzername/Passwort und **SSH** einstellen.
+2. Den Pi einstecken, ein paar Minuten warten, dann vom PC aus verbinden: `ssh <benutzer>@<name>.local` (Windows: in der Eingabeaufforderung).
+3. Auf dem Pi:
+
+   ```bash
+   sudo apt-get install -y git
+   git clone --depth 1 -b claude/sweet-galileo-voab2g https://github.com/noway319/agency-agents.git
+   cd agency-agents/examples/tado-heizung
+   nano ~/konfig.toml          # eure Konfiguration hineinkopieren, speichern mit Strg+O, Enter, Strg+X
+   ./installieren.sh ~/konfig.toml
+   ```
+
+   Das Skript richtet alles ein. Es fragt einmal nach der tado-Anmeldung (Link öffnen, bestätigen), macht einen Probelauf und startet dann den Dienst.
+
 ## Einrichtung
 
 Ihr braucht Python 3.11 oder neuer auf einem Rechner, der durchläuft (Raspberry Pi, NAS, Heimserver).
