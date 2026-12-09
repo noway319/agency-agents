@@ -29,7 +29,7 @@ def test_kompensation_interpoliert():
     k = e().kompensation
     assert logik.interpoliere(k, -20) == 1.0
     assert abs(logik.interpoliere(k, -5) - 0.75) < 1e-9
-    assert logik.interpoliere(k, 20) == 0.0
+    assert logik.interpoliere(k, 20) == -0.5  # mild draußen → etwas kühler
 
 
 def test_komfortzeit_mit_wetterzuschlag():
@@ -51,9 +51,9 @@ def test_vorheizen_vor_komfortbeginn():
 
 
 def test_schneller_raum_heizt_spaeter_vor():
-    r = logik.entscheide(dt(8, 5, 0), "HOME", 20.0, 12.0, logik.Raum(), e(), rate=3.0)
+    r = logik.entscheide(dt(8, 5, 0), "HOME", 20.0, 10.0, logik.Raum(), e(), rate=3.0)
     assert r.ziel == 18.0  # 1 K / 3 K/h = 20 min → um 5:00 noch zu früh
-    r = logik.entscheide(dt(8, 5, 45), "HOME", 20.0, 12.0, logik.Raum(), e(), rate=3.0)
+    r = logik.entscheide(dt(8, 5, 45), "HOME", 20.0, 10.0, logik.Raum(), e(), rate=3.0)
     assert r.ziel == 21.0
 
 
@@ -130,4 +130,9 @@ def test_raum_mit_eigenem_zeitplan():
     bad = k.raum("Bad")
     assert bad.perioden[0][0] == (time(5, 30), time(8))
     assert logik.entscheide(dt(7, 12), "HOME", 22.0, 12.0, bad, k).ziel == 18.0   # Bad mittags abgesenkt
-    assert logik.entscheide(dt(7, 17), "HOME", 21.0, 12.0, k.raum("Küche"), k).ziel == 21.0
+    assert logik.entscheide(dt(7, 17), "HOME", 21.0, 10.0, k.raum("Küche"), k).ziel == 21.0
+
+
+def test_mild_draussen_etwas_kuehler():
+    r = logik.entscheide(dt(7, 18), "HOME", 21.0, 15.0, logik.Raum(), e())
+    assert r.ziel == 20.5 and "-0.5" in r.grund

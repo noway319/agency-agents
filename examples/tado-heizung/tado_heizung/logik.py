@@ -148,7 +148,7 @@ def entscheide(
     zuschlag = interpoliere(e.kompensation, aussen) if aussen is not None else 0.0
     komfort = raum.komfort + zuschlag
     perioden = raum.perioden or e.perioden
-    wetter_txt = f" (+{zuschlag:.1f} wegen {aussen:.0f}°C draußen)" if zuschlag >= 0.05 and aussen is not None else ""
+    wetter_txt = f" ({zuschlag:+.1f} wegen {aussen:.0f}°C draußen)" if abs(zuschlag) >= 0.05 and aussen is not None else ""
 
     if anwesenheit == "AWAY":
         if rueckkehr is not None:

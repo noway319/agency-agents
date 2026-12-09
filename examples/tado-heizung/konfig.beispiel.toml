@@ -34,6 +34,6 @@ zeitplan = { werktags = [["05:30", "08:00"], ["18:00", "22:00"]], wochenende = [
 
 [wetter]
 vorhersage_nutzen = true   # Open-Meteo (kostenlos) für Außentemperatur + Vorhersage
-# Zuschlag auf die Komforttemperatur je Außentemperatur: [außen °C, +°C]
+# Zu- oder Abschlag auf die Komforttemperatur je Außentemperatur: [außen °C, ±°C]
 # Bei Kälte sind Wände und Fenster kühler – dann fühlt sich gleiche Luft kälter an.
-kompensation = [[-10, 1.0], [0, 0.5], [5, 0.3], [12, 0.0]]
+kompensation = [[-10, 1.0], [0, 0.5], [5, 0.2], [10, 0.0], [15, -0.5]]   # kalt → wärmer, mild → etwas kühler
