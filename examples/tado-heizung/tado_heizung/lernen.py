@@ -87,7 +87,7 @@ def rate_fuer(modell: dict | None, aussen: float | None) -> float:
     if not modell:
         return STANDARD_RATE
     x = aussen if aussen is not None else 5.0
-    return min(max(modell["a"] + modell["b"] * x, 0.2), 4.0)
+    return min(max(modell["a"] + modell["b"] * x, 0.2), 8.0)
 
 
 # ---------------------------------------------------------------- Pünktlichkeit

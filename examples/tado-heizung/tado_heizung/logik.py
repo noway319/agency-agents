@@ -20,6 +20,7 @@ class Raum:
     komfort: float = 21.0
     nacht: float = 18.0
     abwesend: float = 17.0
+    perioden: dict | None = None  # eigener Zeitplan, sonst der allgemeine
 
 
 @dataclass
@@ -42,6 +43,20 @@ class Einstellungen:
         return self.raeume.get(name, self.standard)
 
 
+def _perioden(roh: dict) -> dict[int, list[tuple[time, time]]]:
+    perioden = {}
+    for tag in range(7):
+        r = roh.get(WOCHENTAGE[tag]) or roh.get("werktags" if tag < 5 else "wochenende") or [["06:00", "22:30"]]
+        perioden[tag] = sorted((_zeit(a), _zeit(b)) for a, b in r)
+    return perioden
+
+
+def _raum(werte: dict) -> Raum:
+    werte = dict(werte)
+    zp = werte.pop("zeitplan", None)
+    return Raum(**werte, perioden=_perioden(zp) if zp else None)
+
+
 def _zeit(s: str) -> time:
     if s == "24:00":
         return time(23, 59, 59)
@@ -51,16 +66,12 @@ def _zeit(s: str) -> time:
 
 def lade_einstellungen(pfad: Path) -> Einstellungen:
     d = tomllib.loads(Path(pfad).read_text(encoding="utf-8"))
-    zp = d.get("zeitplan", {})
-    perioden: dict[int, list[tuple[time, time]]] = {}
-    for tag in range(7):
-        roh = zp.get(WOCHENTAGE[tag]) or zp.get("werktags" if tag < 5 else "wochenende") or [["06:00", "22:30"]]
-        perioden[tag] = sorted((_zeit(a), _zeit(b)) for a, b in roh)
+    perioden = _perioden(d.get("zeitplan", {}))
 
     r = d.get("raeume", {})
     std_roh = r.get("standard", {})
-    standard = Raum(**std_roh)
-    raeume = {name: Raum(**{**std_roh, **werte}) for name, werte in r.items() if name != "standard"}
+    standard = _raum(std_roh)
+    raeume = {name: _raum({**std_roh, **werte}) for name, werte in r.items() if name != "standard"}
 
     w = d.get("wetter", {})
     a = d.get("allgemein", {})
@@ -136,20 +147,21 @@ def entscheide(
 ) -> Entscheidung:
     zuschlag = interpoliere(e.kompensation, aussen) if aussen is not None else 0.0
     komfort = raum.komfort + zuschlag
+    perioden = raum.perioden or e.perioden
     wetter_txt = f" (+{zuschlag:.1f} wegen {aussen:.0f}°C draußen)" if zuschlag >= 0.05 and aussen is not None else ""
 
     if anwesenheit == "AWAY":
         if rueckkehr is not None:
             vorlauf = vorlaufzeit(innen, komfort, rate, marge, e.max_vorheizen_h)
             if rueckkehr - vorlauf <= jetzt <= rueckkehr + timedelta(hours=2):
-                ziel = komfort if in_komfortzeit(rueckkehr, e.perioden) else raum.nacht
+                ziel = komfort if in_komfortzeit(rueckkehr, perioden) else raum.nacht
                 return _fertig(ziel, f"Vorheizen – ihr kommt meist gegen {rueckkehr:%H:%M} heim", e)
         return _fertig(raum.abwesend, "niemand zuhause", e)
 
-    if in_komfortzeit(jetzt, e.perioden):
+    if in_komfortzeit(jetzt, perioden):
         return _fertig(komfort, "Komfortzeit" + wetter_txt, e)
 
-    beginn = naechster_komfortbeginn(jetzt, e.perioden)
+    beginn = naechster_komfortbeginn(jetzt, perioden)
     if beginn is not None:
         vorlauf = vorlaufzeit(innen, komfort, rate, marge, e.max_vorheizen_h)
         if beginn - jetzt <= vorlauf:

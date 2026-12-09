@@ -141,9 +141,6 @@ def lernen_befehl(client: api.TadoClient, sp: Speicher, e: logik.Einstellungen, 
     home = _haus(client, sp)
     tag = tag or (datetime.now(e.zeitzone).date() - timedelta(days=1))
     protokoll = sp.protokoll()
-    komfortbeginne = [
-        datetime.combine(tag, a, tzinfo=e.zeitzone) for a, _ in e.perioden[tag.weekday()]
-    ]
     print(f"Lerne aus den Daten vom {tag:%d.%m.%Y} …")
     for z in sp.zustand["zonen_liste"]:
         zid, name = z["id"], z["name"]
@@ -164,6 +161,8 @@ def lernen_befehl(client: api.TadoClient, sp: Speicher, e: logik.Einstellungen, 
             for p in protokoll
             if name in p.get("zonen", {}) and "ziel" in p["zonen"][name]
         ]
+        perioden = e.raum(name).perioden or e.perioden
+        komfortbeginne = [datetime.combine(tag, t, tzinfo=e.zeitzone) for t, _ in perioden[tag.weekday()]]
         alt = mem.get("marge", 1.0)
         mem["marge"] = lernen.marge_anpassen(alt, eintraege, komfortbeginne, e.intervall_min)
         m = mem["modell"]

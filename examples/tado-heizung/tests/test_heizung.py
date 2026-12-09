@@ -123,3 +123,11 @@ def test_rueckkehrzeit_gelernt():
     muster = lernen.rueckkehrzeiten(prot, TZ, heute=date(2026, 12, 9))
     assert muster == {"0": "17:10"}
     assert lernen.erwartete_rueckkehr(dt(14, 9), muster) == dt(14, 17, 10)
+
+
+def test_raum_mit_eigenem_zeitplan():
+    k = e()
+    bad = k.raum("Bad")
+    assert bad.perioden[0][0] == (time(5, 30), time(8))
+    assert logik.entscheide(dt(7, 12), "HOME", 22.0, 12.0, bad, k).ziel == 18.0   # Bad mittags abgesenkt
+    assert logik.entscheide(dt(7, 17), "HOME", 21.0, 12.0, k.raum("Küche"), k).ziel == 21.0

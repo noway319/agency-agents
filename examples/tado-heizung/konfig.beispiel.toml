@@ -29,6 +29,8 @@ nacht   = 17.0
 
 [raeume."Bad"]
 komfort = 22.5
+# Räume können einen eigenen Zeitplan haben:
+zeitplan = { werktags = [["05:30", "08:00"], ["18:00", "22:00"]], wochenende = [["08:00", "22:00"]] }
 
 [wetter]
 vorhersage_nutzen = true   # Open-Meteo (kostenlos) für Außentemperatur + Vorhersage
