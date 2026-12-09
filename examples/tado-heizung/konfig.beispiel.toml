@@ -1,0 +1,37 @@
+# Konfiguration für tado-heizung
+# Kopieren nach ~/.tado-heizung/konfig.toml und anpassen.
+
+[allgemein]
+zeitzone = "Europe/Berlin"
+intervall_minuten = 30        # wie oft geprüft wird (wird bei knappem tado-Kontingent automatisch gestreckt)
+frostschutz = 12.0            # nie darunter, egal was passiert
+max_vorheizen_stunden = 3.0   # höchstens so lange vorher anfangen zu heizen
+rueckkehr_lernen = true       # lernt, wann ihr meist heimkommt, und heizt vorher
+nicht_steuern = []            # Räume, die das Programm in Ruhe lassen soll, z. B. ["Bad"]
+
+# Wann soll es warm sein? (Uhrzeiten HH:MM, mehrere Zeitfenster möglich)
+# Einzelne Tage überschreiben: mo, di, mi, do, fr, sa, so
+[zeitplan]
+werktags   = [["06:00", "08:30"], ["16:00", "22:30"]]
+wochenende = [["07:30", "23:00"]]
+# fr = [["06:00", "08:30"], ["15:00", "23:30"]]
+
+# Temperaturen in °C
+[raeume.standard]
+komfort  = 21.0   # wenn jemand da ist und Komfortzeit ist
+nacht    = 18.0   # nachts / außerhalb der Komfortzeit
+abwesend = 17.0   # wenn niemand zuhause ist
+
+# Raumnamen genau wie in der tado-App:
+[raeume."Schlafzimmer"]
+komfort = 19.0
+nacht   = 17.0
+
+[raeume."Bad"]
+komfort = 22.5
+
+[wetter]
+vorhersage_nutzen = true   # Open-Meteo (kostenlos) für Außentemperatur + Vorhersage
+# Zuschlag auf die Komforttemperatur je Außentemperatur: [außen °C, +°C]
+# Bei Kälte sind Wände und Fenster kühler – dann fühlt sich gleiche Luft kälter an.
+kompensation = [[-10, 1.0], [0, 0.5], [5, 0.3], [12, 0.0]]
