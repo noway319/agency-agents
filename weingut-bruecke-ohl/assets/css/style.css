@@ -1,0 +1,172 @@
+@font-face{font-family:"Bodoni";src:url(../fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Instrument";src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--keller:#1f0f0c;--fass:#8a1c17;--lampe:#f0b04a;--laub:#203a29;--etikett:#f6f6f1;--stein:#e6e1d8;
+  --serif:"Bodoni",Georgia,serif;--sans:"Instrument",system-ui,sans-serif;--rand:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{background:var(--etikett);color:var(--keller);font:1.0625rem/1.6 var(--sans)}
+img,video{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3.6rem,9.5vw,9rem);line-height:.92;letter-spacing:-.015em}
+h2{font-size:clamp(2.2rem,4.6vw,4rem);margin-bottom:1.25rem}
+h3{font-size:1.45rem}
+p+p{margin-top:.9rem}
+p{max-width:34em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:30;background:var(--lampe);color:var(--keller);padding:.6rem 1rem}
+.klein{font-size:.875rem;opacity:.8}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.knopf{display:inline-block;border:2px solid var(--lampe);background:var(--lampe);color:var(--keller);border-radius:99px;padding:.7rem 1.5rem;font-weight:600;text-decoration:none;margin-top:1.5rem}
+.knopf:hover{background:#ffc466;border-color:#ffc466}
+.knopf-leer{background:transparent;color:var(--etikett)}.knopf-leer:hover{color:var(--keller)}
+.knopf-dunkel{background:var(--fass);border-color:var(--fass);color:var(--etikett)}.knopf-dunkel:hover{background:var(--keller);border-color:var(--keller)}
+.textlink{display:inline-block;background:none;border:0;text-decoration:underline;text-underline-offset:.25em;font-weight:600;margin:1.5rem 1.5rem 0 0}
+
+.kopf{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:2rem;padding:.7rem var(--rand);background:var(--keller);color:var(--etikett)}
+.marke img{width:104px}
+.kopf nav{display:flex;gap:1.6rem;margin-left:auto}
+.kopf nav a{text-decoration:none;font-weight:500}.kopf nav a:hover{color:var(--lampe)}
+.korb-knopf,.menue-knopf{white-space:nowrap;background:none;border:1px solid #ffffff55;border-radius:99px;padding:.45rem 1rem}
+.menue-knopf{display:none}
+.korb-zahl{display:inline-block;min-width:1.6em;margin-left:.35em;background:var(--lampe);color:var(--keller);border-radius:99px;text-align:center;font-weight:700}
+
+.held{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,6vw,6rem);align-items:end;background:var(--keller);color:var(--etikett);padding:2rem var(--rand) 0}
+.held-text{align-self:center;padding-bottom:3rem}
+.status{display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem;font-weight:600}
+.status::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#a98d83}
+.status.offen::before{background:#7fd068}
+.vorspann{font-size:clamp(1.1rem,1.6vw,1.35rem);margin-top:1.8rem}
+.knoepfe{display:flex;flex-wrap:wrap;gap:0 .8rem}
+/* Der Bogen: Brücke und Gewölbekeller */
+.bogen{position:relative;justify-self:end;width:100%;max-width:34rem;border:1px solid var(--lampe);border-bottom:0;border-radius:999px 999px 0 0;padding:12px 12px 0}
+.bogen video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0}
+.film-knopf{position:absolute;right:1.5rem;bottom:1rem;background:#1f0f0ccc;border:0;border-radius:99px;padding:.3rem .9rem;font-size:.8rem}
+
+.schnell{display:grid;grid-template-columns:repeat(5,1fr);background:var(--fass);color:var(--etikett);padding:0 var(--rand)}
+.schnell a{padding:1.4rem 1rem;text-decoration:none;border-left:1px solid #ffffff33}
+.schnell a:first-child{border-left:0;padding-left:0}
+.schnell strong{display:block;font:500 1.35rem/1.2 var(--serif)}
+.schnell span{font-size:.875rem;opacity:.85}
+.schnell a:hover strong{color:var(--lampe)}
+
+.weinzeit{display:grid;grid-template-columns:1.2fr 1fr;background:var(--stein)}
+.weinzeit-bild{width:100%;height:100%;object-fit:cover;min-height:24rem}
+.weinzeit-text{padding:clamp(3rem,7vw,7rem) var(--rand)}
+.zeiten{width:100%;max-width:30rem;border-collapse:collapse;margin:2rem 0 1rem}
+.zeiten caption{text-align:left;font:500 1.45rem var(--serif);margin-bottom:.5rem}
+.zeiten th,.zeiten td{text-align:left;font-weight:400;padding:.55rem .6rem;border-bottom:1px solid #1f0f0c26}
+.zeiten td{text-align:right;white-space:nowrap}
+.zeiten .heute{background:var(--keller);color:var(--etikett)}
+
+.planwagen{display:grid;grid-template-columns:1.35fr 1fr;background:var(--laub);color:var(--etikett)}
+.planwagen>img{width:100%;height:100%;object-fit:cover}
+.planwagen>div{padding:clamp(3rem,6vw,6rem) var(--rand)}
+.duo{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,34rem);justify-content:center;align-items:center;gap:clamp(2rem,7vw,7rem);padding:clamp(4rem,9vw,8rem) var(--rand)}
+.duo>img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
+.keller{display:grid;grid-template-columns:1fr 1.35fr;background:var(--keller);color:var(--etikett)}
+.keller>div{align-self:center;padding:4rem var(--rand)}
+.keller>img{width:100%;height:100%;object-fit:cover}
+.anfrage{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;max-width:66rem;margin:0 auto;padding:clamp(4rem,8vw,7rem) var(--rand)}
+.anfrage h2,.anfrage>.klein,.anfrage .breit,.anfrage button{grid-column:1/-1}
+.anfrage label{grid-column:span 2;font-weight:600;font-size:.9rem}
+.anfrage label:nth-of-type(n+4){grid-column:span 3}
+.anfrage .breit{grid-column:1/-1}
+.anfrage .klein{max-width:none}
+.anfrage button{justify-self:start;margin-top:.5rem;background:var(--fass);border-color:var(--fass);color:var(--etikett)}
+input,select,textarea{display:block;width:100%;background:#fff;border:1px solid #1f0f0c40;border-radius:6px;padding:.6rem .7rem;margin-top:.3rem;font-weight:400;color:var(--keller)}
+
+.shop{background:var(--stein);padding:clamp(4rem,8vw,7rem) var(--rand)}
+.filter{display:flex;flex-direction:column;gap:.6rem;margin:2.5rem 0 1rem}
+.filter div{display:flex;flex-wrap:wrap;gap:.5rem}
+.filter button{background:transparent;border:1px solid #1f0f0c55;border-radius:99px;padding:.4rem 1.1rem}
+.filter button[aria-pressed="true"]{background:var(--keller);border-color:var(--keller);color:var(--etikett)}
+.treffer{font-size:.9rem;margin-bottom:1.5rem}
+.weine{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.75rem;margin-bottom:2rem}
+.weine li{display:flex;gap:1.1rem;background:var(--etikett);padding:1.5rem 1.25rem}
+.weine svg{flex:0 0 3.6rem;height:11rem;font-family:var(--serif)}
+.weine li>div{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.weine h3{font-size:1.3rem;margin-bottom:.35rem}
+.weine p{font-size:.9rem;line-height:1.45}
+.weine .preis{margin-top:auto;padding-top:.7rem;font:600 1.3rem var(--serif)}
+.preis small{display:block;font:400 .8rem var(--sans);opacity:.75}
+.weine button{margin-top:.6rem;background:none;border:2px solid var(--fass);color:var(--fass);border-radius:99px;padding:.3rem 1rem;font-weight:600;font-size:.9rem}
+.weine button:hover{background:var(--fass);color:var(--etikett)}
+.weine .weg svg{opacity:.3}
+.weine .leer{margin-top:.6rem;font-weight:600;color:var(--fass)}
+.shop .klein{max-width:52em}
+
+.termine{padding:clamp(4rem,8vw,7rem) var(--rand)}
+.terminliste{list-style:none;border-top:2px solid var(--keller)}
+.terminliste li{display:grid;grid-template-columns:minmax(12rem,1fr) 1.3fr 1.7fr;gap:.3rem 2rem;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid #1f0f0c26}
+.terminliste time{font-weight:600;color:var(--fass)}
+.terminliste p{margin:0}
+
+.weingut{background:var(--keller);color:var(--etikett);padding:clamp(4rem,8vw,7rem) var(--rand)}
+.weingut-text{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.weingut-text h2{grid-column:1/-1;max-width:14em}
+.lagen div{padding:.8rem 0;border-bottom:1px solid #ffffff2b}
+.lagen dt{font:500 1.8rem var(--serif);color:var(--lampe)}
+.ernte{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1rem;margin-top:3.5rem}
+.ernte img{width:100%;height:clamp(12rem,32vw,28rem);object-fit:cover}
+.ernte img:first-child{object-position:40% 30%}
+
+.restaurant{display:grid;grid-template-columns:minmax(0,30rem) minmax(0,34rem);justify-content:center;align-items:center;gap:clamp(2rem,6vw,5rem);padding:clamp(4rem,8vw,7rem) var(--rand)}
+.restaurant img{width:100%}
+.restaurant h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+
+.fuss{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;background:var(--fass);color:var(--etikett);padding:4rem var(--rand) 2rem;font-style:normal}
+.fuss address{font-style:normal;line-height:1.9}
+.fuss img{width:220px;margin-bottom:1rem}
+.rechtliches{grid-column:1/-1;max-width:none;display:flex;gap:1.5rem;font-size:.875rem;border-top:1px solid #ffffff33;padding-top:1.2rem}
+
+.korb{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(30rem,100%);border:0;background:var(--etikett);color:var(--keller);padding:1.5rem;overflow:auto}
+.korb::backdrop{background:#1f0f0caa}
+.korb-kopf{display:flex;justify-content:space-between;align-items:center}
+.korb-kopf h2{font-size:1.9rem;margin:0}
+.korb-kopf button{background:none;border:0;text-decoration:underline}
+.korb-liste{list-style:none;margin:1rem 0}
+.korb-liste li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid #1f0f0c22;line-height:1.35}
+.menge{display:flex;align-items:center;gap:.6rem}
+.menge button{width:2rem;height:2rem;border-radius:50%;border:1px solid #1f0f0c55;background:#fff}
+.kasse{display:grid;gap:.8rem}
+.kasse fieldset{border:0;display:grid;gap:.3rem}.kasse legend{font-weight:600;margin-bottom:.3rem}
+.kasse fieldset input,.haken input{display:inline;width:auto;margin:0 .5rem 0 0}
+.summe div{display:flex;justify-content:space-between;padding:.2rem 0}
+.summe .gesamt{font:600 1.4rem var(--serif);border-top:2px solid var(--keller);margin-top:.3rem;padding-top:.5rem}
+.kasse .knopf{margin-top:.3rem;background:var(--fass);border-color:var(--fass);color:var(--etikett)}
+
+/* Unterseiten */
+.blatt{max-width:44rem;margin:0 auto;padding:3rem var(--rand)}
+.blatt h1{font-size:clamp(2.4rem,7vw,4rem);margin-bottom:1.5rem}
+.blatt h2{font-size:1.6rem;margin:2rem 0 .6rem}
+.offen-feld{background:#f0b04a55;padding:0 .25em}
+.links-seite{background:var(--keller);color:var(--etikett);min-height:100dvh;text-align:center}
+.links-seite main{max-width:28rem;margin:0 auto;padding:2.5rem 1.25rem}
+.links-seite img{width:220px;margin:0 auto 2rem}
+.links-seite a{display:block;border:1px solid var(--lampe);border-radius:99px;padding:.85rem 1rem;margin-bottom:.75rem;text-decoration:none;font-weight:600}
+.links-seite a:hover{background:var(--lampe);color:var(--keller)}
+
+@media (max-width:1100px){
+  .menue-knopf{display:block;margin-left:auto}
+  .kopf{gap:.6rem}
+  .marke img{width:84px}
+  .kopf nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.9rem;background:var(--keller);padding:1.2rem var(--rand) 1.8rem}
+  .kopf nav.auf{display:flex}
+}
+@media (max-width:860px){
+  .held,.weinzeit,.planwagen,.keller,.duo,.restaurant,.weingut-text,.fuss{grid-template-columns:1fr}
+  .held-text{padding-bottom:0}
+  .bogen{justify-self:center;max-width:24rem}
+  .schnell{grid-template-columns:1fr}
+  .schnell a,.schnell a:first-child{padding:.9rem 0;border-left:0;border-top:1px solid #ffffff33}
+  .planwagen>img{aspect-ratio:4/3}
+  .keller>img{order:-1;aspect-ratio:4/3}
+  .duo>img{max-width:18rem;justify-self:center}
+  .anfrage label,.anfrage label:nth-of-type(n+4){grid-column:1/-1}
+  .terminliste li{grid-template-columns:1fr}
+  .ernte{grid-template-columns:1fr 1fr}.ernte img:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
