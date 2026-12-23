@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weingut Brücke-Ohl: Trink doch mal Umstadt</title>
+<meta name="description" content="Wein aus Groß-Umstadt seit 1903: Wein-Finder, Shop, Vinothek, Planwagentouren und Gewölbekeller.">
+<link rel="stylesheet" href="../assets/css/basis.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <a class="marke" href="#start"><img src="../assets/img/logo-hell.png" alt="Weingut Brücke-Ohl" width="140" height="68"></a>
+  <button class="menue-knopf" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav id="nav" aria-label="Hauptmenü">
+    <a href="#finder">Wein-Finder</a><a href="#shop">Flaschen</a><a href="#weinzeit">Wein-Zeit</a><a href="#erlebnisse">Erlebnisse</a><a href="#termine">Termine</a><a href="#kontakt">Kontakt</a>
+  </nav>
+  <button class="korb-knopf" data-korb-oeffnen>Korb <span class="korb-zahl">0</span></button>
+</header>
+
+<main id="inhalt">
+<section class="held" id="start">
+  <h1 class="riesig"><span>Trink</span> <span>doch mal</span> <span>Umstadt.</span></h1>
+  <div class="regal" aria-hidden="true"></div>
+  <svg class="siegel" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="kreis" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs><circle cx="100" cy="100" r="98"/><text><textPath href="#kreis" textLength="470">Familienwein aus Groß-Umstadt seit 1903 ✺</textPath></text><text class="mitte" x="100" y="118">✺</text></svg>
+  <div class="held-fuss">
+    <p class="status" data-status>Di bis So in der Wein-Zeit</p>
+    <p>8,8 Hektar, drei Lagen, ein paar Minuten vom Hof. Vom Silvaner in der Literflasche bis zum Riesling-Sekt aus Flaschengärung.</p>
+    <p><a class="knopf" href="#finder">Finde deinen Wein</a> <a class="knopf zwei" href="#shop">Alle Flaschen</a></p>
+  </div>
+</section>
+
+<div class="laufband" aria-hidden="true"><p></p></div>
+
+<section class="finder" id="finder">
+  <h2>Welche Flasche bist du?</h2>
+  <div class="fragen">
+    <fieldset data-frage="art"><legend>Was soll ins Glas?</legend>
+      <button type="button" data-wert="weiss">Weiß</button><button type="button" data-wert="rose">Rosé</button><button type="button" data-wert="rot">Rot</button><button type="button" data-wert="sekt">Es soll prickeln</button></fieldset>
+    <fieldset data-frage="geschmack"><legend>Wie magst du's?</legend>
+      <button type="button" data-wert="trocken">Trocken</button><button type="button" data-wert="feinherb">Ein bisschen Frucht</button><button type="button" data-wert="mild">Gern süßer</button></fieldset>
+    <fieldset data-frage="anlass"><legend>Wofür?</legend>
+      <button type="button" data-wert="alltag">Feierabend</button><button type="button" data-wert="besonders">Was Besonderes</button></fieldset>
+  </div>
+  <div class="ergebnis" aria-live="polite"><p>Tippe dich durch die drei Fragen.</p></div>
+</section>
+
+<section class="shop" id="shop">
+  <h2>Die Flaschen</h2>
+  <div class="filter">
+    <div role="group" aria-label="Weinart" data-filter="art">
+      <button aria-pressed="true" data-wert="">Alles</button><button aria-pressed="false" data-wert="weiss">Weiß</button><button aria-pressed="false" data-wert="rose">Rosé</button><button aria-pressed="false" data-wert="rot">Rot</button><button aria-pressed="false" data-wert="sekt">Sekt und Secco</button><button aria-pressed="false" data-wert="brand">Brände</button>
+    </div>
+    <div role="group" aria-label="Geschmack" data-filter="geschmack">
+      <button aria-pressed="true" data-wert="">Jeder Geschmack</button><button aria-pressed="false" data-wert="trocken">Trocken</button><button aria-pressed="false" data-wert="feinherb">Feinherb</button><button aria-pressed="false" data-wert="mild">Mild</button><button aria-pressed="false" data-wert="brut">Brut</button>
+    </div>
+  </div>
+  <p class="treffer" aria-live="polite"></p>
+  <ul class="weine"></ul>
+  <p class="klein">Versand: 1 Flasche 6,50 €, bis 3 Flaschen 8,50 €, bis 6 Flaschen 12,50 €, bis 12 Flaschen 16,50 €, oder Abholung in Groß-Umstadt. Weine und Sekte enthalten Sulfite. Abgabe nur an Volljährige.</p>
+</section>
+
+<section class="weinzeit" id="weinzeit">
+  <div class="film">
+    <video autoplay muted loop playsinline preload="metadata" poster="../assets/img/film-poster.jpg" aria-label="Bilderfilm aus Vinothek, Keller und Weinbergen"><source src="../assets/video/weinzeit-web.mp4" type="video/mp4"></video>
+    <button class="film-knopf" type="button">Film anhalten</button>
+  </div>
+  <div>
+    <h2>Wein-Zeit. Komm rum.</h2>
+    <p>Alle Weine offen, hausgemachte Brotzeit, und was schmeckt, nimmst du mit.</p>
+    <table class="zeiten">
+      <caption>Öffnungszeiten</caption>
+      <tr data-tage="2 3 4"><th>Dienstag bis Donnerstag</th><td>16 bis 21 Uhr</td></tr>
+      <tr data-tage="5"><th>Freitag</th><td>16 bis 22 Uhr</td></tr>
+      <tr data-tage="6"><th>Samstag</th><td>11 bis 22 Uhr</td></tr>
+      <tr data-tage="0"><th>Sonntag</th><td>16 bis 21 Uhr</td></tr>
+      <tr data-tage="1"><th>Montag</th><td>Ruhetag</td></tr>
+    </table>
+    <p><a class="knopf" href="tel:+4960782286">Reservieren: 06078 2286</a></p>
+  </div>
+</section>
+
+<section class="stapel" id="erlebnisse">
+  <article class="karte k1" id="planwagen">
+    <div><h2>Planwagen. Glas. Rein in die Reben.</h2><p>Rund zwei Stunden durch alle drei Lagen, das ganze Jahr. Wie viele Weine mitfahren, bestimmt ihr.</p><a class="knopf" href="#anfrage" data-anlass="Weinbergstour mit dem Planwagen">Tour anfragen</a></div>
+    <img src="../assets/img/planwagen.webp" alt="Traktor mit Planwagen voller Gäste über den Weinbergen" loading="lazy">
+  </article>
+  <article class="karte k2">
+    <div><h2>Probieren, wo er entsteht.</h2><p>Weinprobe in der Wein-Zeit mit Kellerführung, rund ums Jahr und nach euren Wünschen.</p><a class="knopf" href="#anfrage" data-anlass="Weinprobe mit Kellerführung">Probe anfragen</a></div>
+    <img src="../assets/img/einschenken.webp" alt="Wein wird aus einer Brücke-Ohl-Flasche eingeschenkt" loading="lazy">
+  </article>
+  <article class="karte k3" id="keller">
+    <div><h2>50 Leute unter einem Bogen.</h2><p>Der Gewölbekeller für Geburtstag, Familienfest oder Firmenabend.</p><a class="knopf" href="#anfrage" data-anlass="Feier im Gewölbekeller">Keller anfragen</a></div>
+    <img src="../assets/img/gewoelbe.webp" alt="Gewölbekeller mit langen Tafeln und Holzfässern" loading="lazy">
+  </article>
+</section>
+
+<section class="anfrage-feld" id="anfrage-feld">
+<form class="anfrage" id="anfrage">
+    <h2>Sag uns, wann ihr kommen wollt</h2>
+    <label>Worum geht es?
+      <select name="anlass">
+        <option>Weinbergstour mit dem Planwagen</option>
+        <option>Weinprobe mit Kellerführung</option>
+        <option>Feier im Gewölbekeller</option>
+      </select>
+    </label>
+    <label>Wunschtermin <input type="date" name="datum" required></label>
+    <label>Personen <input type="number" name="personen" min="1" max="200" required></label>
+    <label>Name <input name="name" autocomplete="name" required></label>
+    <label>Telefon <input name="telefon" type="tel" autocomplete="tel"></label>
+    <label class="breit">Nachricht <textarea name="nachricht" rows="3"></textarea></label>
+    <button class="knopf" type="submit">Anfrage als E-Mail öffnen</button>
+    <p class="klein">Es öffnet sich dein E-Mail-Programm mit der fertigen Nachricht. Verbindlich ist der Termin erst mit unserer Bestätigung.</p>
+  </form>
+</section>
+
+<section class="termine" id="termine">
+  <h2>Was geht?</h2>
+  <ol class="terminliste"></ol>
+  <button class="textlink" type="button" data-alle-termine>Alle Termine zeigen</button>
+</section>
+
+<section class="hof">
+  <img src="../assets/img/lese-wagen.webp" alt="Winzer mit frisch gelesenen Trauben" loading="lazy">
+  <div>
+    <h2>Seit 1903. Immer noch Familie.</h2>
+    <p>Der älteste Familienbetrieb der Stadt. Riesling und Burgunder wachsen am Stachelberg, Steingerück und Herrnberg, Anbaugebiet Hessische Bergstraße.</p>
+    <p>Und nebenan: die <a href="https://www.restaurant-weinstube-bruecke-ohl.de" rel="noopener">Weinstube Brücke-Ohl</a> mit Familie Deigner, Reservierung 06078 73384, Donnerstag Ruhetag.</p>
+  </div>
+</section>
+</main>
+
+<footer class="fuss" id="kontakt">
+  <p class="riesig">Bis gleich.</p>
+  <p>Weingut Brücke-Ohl, Andres Diehl<br>Georg-August-Zinn-Straße 23, 64823 Groß-Umstadt<br><a href="tel:+4960782286">06078 2286</a>, <a href="tel:+491623350000">0162 3350000</a><br><a href="mailto:info@weingut-bruecke-ohl.de">info@weingut-bruecke-ohl.de</a></p>
+  <p class="klein"><a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</footer>
+<dialog class="korb" aria-labelledby="korb-titel">
+  <div class="korb-kopf"><h2 id="korb-titel">Dein Warenkorb</h2><button type="button" data-korb-zu>Schließen</button></div>
+  <ul class="korb-liste"></ul>
+  <p class="korb-leer">Noch ist nichts drin. Unten auf der Seite wartet der Riesling.</p>
+  <form class="kasse" hidden>
+    <fieldset>
+      <legend>Wie kommt der Wein zu dir?</legend>
+      <label><input type="radio" name="art" value="versand" checked> Versand in Deutschland</label>
+      <label><input type="radio" name="art" value="abholung"> Abholung in Groß-Umstadt</label>
+    </fieldset>
+    <dl class="summe">
+      <div><dt>Ware</dt><dd data-ware></dd></div>
+      <div><dt>Versand</dt><dd data-versand></dd></div>
+      <div class="gesamt"><dt>Gesamt</dt><dd data-gesamt></dd></div>
+    </dl>
+    <label>Name <input name="name" autocomplete="name" required></label>
+    <label>E-Mail <input name="email" type="email" autocomplete="email" required></label>
+    <label data-adresse>Lieferadresse <textarea name="adresse" rows="3" autocomplete="street-address" required></textarea></label>
+    <label class="haken"><input type="checkbox" required> Ich bin mindestens 18 Jahre alt.</label>
+    <button class="knopf" type="submit">Bestellung als E-Mail öffnen</button>
+    <p class="klein">Noch wird nichts bezahlt. Wir bestätigen dir Verfügbarkeit, Summe und Zahlungsweg per E-Mail.</p>
+    <div class="ersatz" hidden>
+      <p>Öffnet sich kein E-Mail-Programm? Kopiere den Text und schick ihn an info@weingut-bruecke-ohl.de.</p>
+      <textarea readonly rows="8"></textarea>
+      <button type="button" class="textlink" data-kopieren>Text kopieren</button>
+    </div>
+  </form>
+</dialog>
+<script src="../assets/js/daten.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>

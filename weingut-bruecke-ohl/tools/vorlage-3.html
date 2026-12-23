@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weingut Brücke-Ohl: Komm mit in den Keller</title>
+<meta name="description" content="Geh durch den Gewölbekeller des Weinguts Brücke-Ohl in Groß-Umstadt: Wein-Zeit, Planwagen, Feiern und Weine seit 1903.">
+<link rel="stylesheet" href="../assets/css/basis.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="skip" href="#flaschen">Kellergang überspringen</a>
+<header class="kopf">
+  <a class="marke" href="#start"><img src="../assets/img/logo-hell.png" alt="Weingut Brücke-Ohl" width="140" height="68"></a>
+  <button class="menue-knopf" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav id="nav" aria-label="Hauptmenü">
+    <a href="#flaschen">Weine</a><a href="#weinzeit">Wein-Zeit</a><a href="#anfrage">Anfragen</a><a href="#termine">Termine</a><a href="#kontakt">Kontakt</a>
+  </nav>
+  <button class="korb-knopf" data-korb-oeffnen>Korb <span class="korb-zahl">0</span></button>
+</header>
+
+<main>
+<section class="gang" id="start">
+  <div class="buehne">
+    <canvas class="keller3d" aria-hidden="true"></canvas>
+    <article class="station mitte" data-bei="0">
+      <h1>Komm mit in den Keller.</h1>
+      <p>Weingut Brücke-Ohl, Groß-Umstadt, seit 1903. Scroll dich hinein.</p>
+      <p class="status" data-status>Di bis So in der Wein-Zeit</p>
+    </article>
+    <article class="station rechts" data-bei="1"><img src="../assets/img/flaschenwand.webp" alt="Beleuchtete Flaschenwand der Vinothek"><h2>Wein-Zeit</h2><p>Alle Weine offen ausgeschenkt, dazu hausgemachte Brotzeit. Und was schmeckt, geht mit heim.</p><a class="knopf" href="#weinzeit">Öffnungszeiten</a></article>
+    <article class="station links" data-bei="2"><img src="../assets/img/planwagen.webp" alt="Planwagen über den Weinbergen"><h2>Planwagen</h2><p>Zwei Stunden durch drei Lagen, mit dem Glas in der Hand. Sommers wie winters.</p><a class="knopf" href="#anfrage" data-anlass="Weinbergstour mit dem Planwagen">Tour anfragen</a></article>
+    <article class="station rechts" data-bei="3"><img src="../assets/img/gewoelbe.webp" alt="Gewölbekeller mit Tafeln und Fässern"><h2>Dein Fest</h2><p>Unser echter Gewölbekeller hat Platz für 50 Personen.</p><a class="knopf" href="#anfrage" data-anlass="Feier im Gewölbekeller">Keller anfragen</a></article>
+    <article class="station links" data-bei="4"><img src="../assets/img/lese-wagen.webp" alt="Winzer mit gelesenen Trauben"><h2>Familie seit 1903</h2><p>8,8 Hektar am Stachelberg, Steingerück und Herrnberg. Der älteste Familienbetrieb der Stadt.</p></article>
+    <article class="station mitte unten" data-bei="5"><h2>Und jetzt probieren.</h2><a class="knopf" href="#flaschen">Zu den Flaschen</a></article>
+    <p class="hinweis" aria-hidden="true">Scrollen</p>
+  </div>
+</section>
+
+<section class="flaschen" id="flaschen">
+  <h2>Nimm sie in die Hand.</h2>
+  <div class="vitrine">
+    <canvas class="flasche3d" aria-label="Drehbare Flasche mit dem Etikett des gewählten Weins" role="img"></canvas>
+    <div class="gewaehlt" aria-live="polite"></div>
+  </div>
+  <div class="karte">
+    <div class="filter">
+      <div role="group" aria-label="Weinart" data-filter="art">
+        <button aria-pressed="true" data-wert="">Alles</button><button aria-pressed="false" data-wert="weiss">Weiß</button><button aria-pressed="false" data-wert="rose">Rosé</button><button aria-pressed="false" data-wert="rot">Rot</button><button aria-pressed="false" data-wert="sekt">Sekt und Secco</button><button aria-pressed="false" data-wert="brand">Brände</button>
+      </div>
+      <div role="group" aria-label="Geschmack" data-filter="geschmack">
+        <button aria-pressed="true" data-wert="">Jeder Geschmack</button><button aria-pressed="false" data-wert="trocken">Trocken</button><button aria-pressed="false" data-wert="feinherb">Feinherb</button><button aria-pressed="false" data-wert="mild">Mild</button><button aria-pressed="false" data-wert="brut">Brut</button>
+      </div>
+    </div>
+    <p class="treffer" aria-live="polite"></p>
+    <ul class="weine"></ul>
+    <p class="klein">Versand: 1 Flasche 6,50 €, bis 3 Flaschen 8,50 €, bis 6 Flaschen 12,50 €, bis 12 Flaschen 16,50 €, oder Abholung. Weine und Sekte enthalten Sulfite. Abgabe nur an Volljährige.</p>
+  </div>
+</section>
+
+<section class="weinzeit" id="weinzeit">
+  <div class="film">
+    <video autoplay muted loop playsinline preload="metadata" poster="../assets/img/film-poster.jpg" aria-label="Bilderfilm aus Vinothek, Keller und Weinbergen"><source src="../assets/video/weinzeit-web.mp4" type="video/mp4"></video>
+    <button class="film-knopf" type="button">Film anhalten</button>
+  </div>
+  <div>
+    <h2>Wein-Zeit</h2>
+    {{ZEITEN}}
+    <p><a class="knopf" href="tel:+4960782286">Reservieren: 06078 2286</a></p>
+  </div>
+</section>
+
+<section class="anfrage-feld">
+{{ANFRAGE}}
+</section>
+
+<section class="termine" id="termine">
+  <h2>Termine</h2>
+  <ol class="terminliste"></ol>
+  <button class="textlink" type="button" data-alle-termine>Alle Termine zeigen</button>
+</section>
+</main>
+
+<footer class="fuss" id="kontakt">
+  <img src="../assets/img/logo-hell.png" alt="Weingut Brücke-Ohl" width="260" height="126">
+  <p>Andres Diehl, Georg-August-Zinn-Straße 23, 64823 Groß-Umstadt<br><a href="tel:+4960782286">06078 2286</a>, <a href="tel:+491623350000">0162 3350000</a>, <a href="mailto:info@weingut-bruecke-ohl.de">info@weingut-bruecke-ohl.de</a></p>
+  <p>Weinstube Brücke-Ohl: <a href="tel:+49607873384">06078 73384</a>, Donnerstag Ruhetag</p>
+  <p class="klein"><a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</footer>
+{{KORB}}
+<script src="../assets/js/daten.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="fotos.js"></script>
+<script src="keller.js"></script>
+</body>
+</html>

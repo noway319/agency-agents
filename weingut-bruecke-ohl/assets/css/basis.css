@@ -1,0 +1,35 @@
+/* Gemeinsame Bedienelemente für Version 2 und 3. Farben kommen aus --feld, --schrift, --akzent, --aufakzent. */
+*{box-sizing:border-box;margin:0;padding:0}
+img,video{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:50;background:#fff;color:#000;padding:.6rem 1rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.klein{font-size:.85rem;opacity:.8}
+input,select,textarea{display:block;width:100%;background:#fff;color:#140a12;border:2px solid #140a1233;border-radius:12px;padding:.65rem .8rem;margin-top:.3rem;font-weight:400}
+.anfrage{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:56rem}
+.anfrage h2,.anfrage .breit,.anfrage button,.anfrage>p{grid-column:1/-1}
+.anfrage label{font-weight:600;font-size:.9rem}
+.anfrage button{justify-self:start}
+.korb{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(30rem,100%);border:0;background:var(--feld);color:var(--schrift);padding:1.5rem;overflow:auto}
+.korb::backdrop{background:#0008}
+.korb-kopf{display:flex;justify-content:space-between;align-items:center}
+.korb-kopf button,.textlink{background:none;border:0;text-decoration:underline;text-underline-offset:.25em;font-weight:600}
+.korb-liste{list-style:none;margin:1rem 0}
+.korb-liste li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid #8884;line-height:1.35}
+.menge{display:flex;align-items:center;gap:.6rem}
+.menge button{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid currentColor;background:none}
+.kasse{display:grid;gap:.8rem}
+.kasse fieldset{border:0;display:grid;gap:.3rem}.kasse legend{font-weight:700;margin-bottom:.3rem}
+.kasse fieldset input,.haken input{display:inline;width:auto;margin:0 .5rem 0 0}
+.summe div{display:flex;justify-content:space-between;padding:.2rem 0}
+.summe .gesamt{font-weight:800;font-size:1.35rem;border-top:3px solid currentColor;margin-top:.3rem;padding-top:.5rem}
+.knopf{display:inline-block;border:0;background:var(--akzent);color:var(--aufakzent);border-radius:99px;padding:.85rem 1.6rem;font-weight:700;text-decoration:none}
+.zeiten{width:100%;border-collapse:collapse}
+.zeiten caption{position:absolute;left:-999px}
+.zeiten th,.zeiten td{text-align:left;padding:.6rem .7rem;border-bottom:2px solid currentColor;font-weight:600}
+.zeiten td{text-align:right;white-space:nowrap}
+.zeiten .heute{background:var(--akzent);color:var(--aufakzent)}
+.korb-zahl{display:inline-block;min-width:1.6em;margin-left:.3em;border-radius:99px;background:var(--akzent);color:var(--aufakzent);text-align:center}

@@ -3,6 +3,16 @@
 Ansehen: `index.html` öffnen, oder `python3 -m http.server` in diesem Ordner starten und http://localhost:8000 aufrufen.
 Statische Seite ohne Baukasten und ohne Server-Code; sie läuft bei jedem Webhoster.
 
+## Drei Entwürfe
+| Version | Datei | Idee |
+|---|---|---|
+| 1 | `index.html` | Ruhig und hochwertig, Bogen mit Film |
+| 2 | `version-2/index.html` | „Plakat“: Farbe, große Schrift, Wein-Finder, 6er-Kiste |
+| 3 | `version-3/index.html` | „Der Keller“: 3D-Gang durchs Gewölbe, drehbare Flasche |
+
+Version 2 und 3 nutzen dieselben Daten, Warenkorb und Formulare wie Version 1.
+Ihre HTML-Dateien entstehen aus `tools/vorlage-*.html` mit `python3 tools/build_versions.py`; `keller.js` aus `tools/keller.src.js` mit esbuild und three.
+
 | Was | Wo |
 |---|---|
 | Weine, Preise, Termine, Sonderöffnungszeiten | `assets/js/daten.js` |
